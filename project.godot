@@ -32,3 +32,9 @@ window/stretch/aspect="keep"
 ; (docs/engine-selection.md). Switch per-platform if the renderer decision changes.
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[editor_plugins]
+
+; Godot Editor MCP addon (hybridindie/godot-mcp 2026.12.11) — local AI-editor bridge,
+; enabled per project settings. Takes effect when the project is (re)opened in the editor.
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
