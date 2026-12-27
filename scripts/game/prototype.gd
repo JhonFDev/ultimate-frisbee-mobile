@@ -36,6 +36,7 @@ var hud: Hud
 var input_router: TouchInput
 var aim: AimIndicator
 var _phase_timer := 0.0
+var _last_state_text := ""
 
 # Catch window for the AI's incoming pass: a tap inside the window secures the
 # catch; otherwise the auto-catch fumble roll decides (gdd.md §5).
@@ -104,6 +105,7 @@ func _new_target() -> void:
 	target.position = Vector2(rng.randf_range(34.0, 48.0), rng.randf_range(-15.0, 15.0))
 
 func _physics_process(delta: float) -> void:
+	_update_state_label()
 	match phase:
 		Phase.PLAYER_THROW:
 			defender.ai_tick(delta, _marking_spot())
@@ -232,3 +234,24 @@ func _on_swipe_released(points: Array) -> void:
 	player.has_disc = false
 	_intercept_rolled = false
 	phase = Phase.PLAYER_FLIGHT
+
+## Turn/possession readout (owner brief): one clear line about who has the
+## disc and what the player should do, refreshed on phase change.
+func _update_state_label() -> void:
+	var text := ""
+	match phase:
+		Phase.PLAYER_THROW:
+			text = "TU TURNO — lanza al círculo dorado" if player.has_disc else "Recupera el disco…"
+		Phase.PLAYER_FLIGHT:
+			text = "Disco en vuelo…"
+		Phase.AI_PAUSE:
+			text = "La IA tiene el disco…"
+		Phase.AI_FLIGHT:
+			text = "¡Atrapa el pase! (toque dentro del radio = asegurar)"
+		Phase.POINT_RESET:
+			text = "Nuevo punto…"
+	if text != _last_state_text:
+		_last_state_text = text
+		hud.set_state(text)
+	# Possession ring on whoever holds the disc.
+	defender.has_disc = phase == Phase.AI_PAUSE

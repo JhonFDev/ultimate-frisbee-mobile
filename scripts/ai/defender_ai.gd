@@ -12,6 +12,9 @@ const CATCH_RADIUS_M := 1.2
 
 var move := PlayerMovement.MoveState.new()
 var body_color := Color(0.95, 0.45, 0.25)
+## Gold possession ring while the AI holds the disc (owner brief: make
+## possession clear on screen).
+var has_disc := false
 
 func reset_to(pos: Vector2) -> void:
 	move.pos = pos
@@ -28,3 +31,5 @@ func ai_tick(delta: float, point: Vector2) -> void:
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, RADIUS_M, body_color)
 	draw_arc(Vector2.ZERO, RADIUS_M, 0, TAU, 24, Color(1, 1, 1, 0.85), 0.06)
+	if has_disc:
+		draw_arc(Vector2.ZERO, RADIUS_M + 0.22, 0, TAU, 24, Color(1.0, 0.85, 0.2, 0.9), 0.07)

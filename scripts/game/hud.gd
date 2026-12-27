@@ -9,6 +9,7 @@ const FLASH_S := 1.0
 const PULSE_S := 0.8
 
 var _score: Label
+var _state: Label
 var _message: Label
 var _hint: Label
 var _flash: Label
@@ -24,6 +25,18 @@ func _ready() -> void:
 	_score.offset_bottom = 70.0
 	_score.add_theme_font_size_override("font_size", 40)
 	add_child(_score)
+
+	# Turn/possession state readout, top-left (owner brief: make the game state
+	# clear on screen — whose turn, disc in flight, AI possession, catch ready).
+	_state = _make_label(HORIZONTAL_ALIGNMENT_LEFT)
+	_state.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_state.offset_left = 16.0
+	_state.offset_right = 430.0
+	_state.offset_top = 14.0
+	_state.offset_bottom = 52.0
+	_state.add_theme_font_size_override("font_size", 22)
+	_state.modulate = Color(1, 1, 1, 0.85)
+	add_child(_state)
 
 	_flash = _make_label(HORIZONTAL_ALIGNMENT_CENTER)
 	_flash.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -88,6 +101,9 @@ func _make_label(align: int) -> Label:
 
 func set_score(n: int) -> void:
 	_score.text = "Goles: %d" % n
+
+func set_state(text: String) -> void:
+	_state.text = text
 
 ## Big immediate goal confirmation (owner playtest feedback 2026-12-27:
 ## scoring happened without clear visual feedback).

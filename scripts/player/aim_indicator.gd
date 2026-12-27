@@ -27,12 +27,15 @@ func _draw() -> void:
 	var p0 := Vector2.ZERO
 	var p1 := dir * (length_m * 0.5) + bend * 0.5
 	var p2 := dir * length_m + bend
-	var col := Color(0.45, 0.9, 1.0, 0.9)
-	draw_polyline(PackedVector2Array([p0, p1, p2]), col, 0.12)
+	# Glow underlay + brighter main stroke (owner brief: keep the cyan arrow
+	# and make it clearly visible).
+	var col := Color(0.55, 0.95, 1.0, 0.95)
+	draw_polyline(PackedVector2Array([p0, p1, p2]), Color(0.55, 0.95, 1.0, 0.25), 0.34)
+	draw_polyline(PackedVector2Array([p0, p1, p2]), col, 0.18)
 	# Arrowhead along the final segment.
 	var tip_dir := (p2 - p1).normalized()
 	var side := tip_dir.rotated(PI / 2.0) * 0.35
 	draw_polyline(
 		PackedVector2Array([p2 - tip_dir * 0.6 + side, p2, p2 - tip_dir * 0.6 - side]),
-		col, 0.12
+		col, 0.16
 	)
