@@ -6,14 +6,18 @@ extends RefCounted
 const GRAVITY := 9.81
 const DEFAULT_SPEED := 18.0
 ## Quadratic drag: accel = -vel.normalized() * DRAG * speed^2.
-const DRAG := 0.010
+## Phase 1 playtest tuning (owner feedback 2026-12-27: flight read a bit slow):
+## lower drag keeps the disc faster for longer.
+const DRAG := 0.008
 ## Vertical lift: lift accel = LIFT * horizontal speed (cancels gravity near hover).
-const LIFT := 0.56
+## Raised for a flatter, faster glide.
+const LIFT := 0.62
 ## Lateral curve: accel = perp * CURVE * spin * speed, perp = Vector2(-vel.y, vel.x)
 ## / speed; positive spin curves clockwise on screen (y-down).
-const CURVE := 0.22
-## Spin decays toward 0 at this rate per second.
-const SPIN_DECAY := 0.25
+## Raised so curved swipes bend visibly (owner: throws felt "muy directo").
+const CURVE := 0.30
+## Spin decays toward 0 at this rate per second (slower decay = curve lasts longer).
+const SPIN_DECAY := 0.20
 const THROW_HEIGHT := 1.6
 const MIN_HEIGHT := 0.0
 

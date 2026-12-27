@@ -8,11 +8,13 @@ const MIN_SWIPE_PX := 24.0
 ## Swipes at least this long (screen px) reach full power.
 const MAX_SWIPE_PX := 260.0
 ## Power range mapped from swipe length.
-const MIN_POWER := 0.35
+## Phase 1 playtest tuning (owner feedback 2026-12-27: faster pace): higher
+## floor power and a faster speed band.
+const MIN_POWER := 0.42
 const MAX_POWER := 1.0
 ## Throw speed in m/s mapped from power.
-const SPEED_MIN := 10.0
-const SPEED_MAX := 26.0
+const SPEED_MIN := 12.0
+const SPEED_MAX := 31.0
 ## Accumulated signed turning (radians) that maps to full spin.
 const FULL_TURN_RAD := 1.2
 

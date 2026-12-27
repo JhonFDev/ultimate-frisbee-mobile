@@ -13,15 +13,13 @@ const LINE_WIDTH_M := Field.MAX_LINE_WIDTH_MM / 1000.0
 
 const GRASS_COLOR := Color(0.22, 0.48, 0.26)
 const END_ZONE_COLOR := Color(0.16, 0.38, 0.20)
+## Unified line color (owner playtest feedback 2026-12-27: no mixed yellow/white).
 const LINE_COLOR := Color(0.94, 0.94, 0.86)
-const GOAL_LINE_COLOR := Color(1.00, 0.86, 0.20)
-const TICK_COLOR := Color(0.95, 0.95, 0.80)
 
 func _draw() -> void:
 	var half_length := Field.FIELD_LENGTH_M / 2.0
 	var half_width := Field.FIELD_WIDTH_M / 2.0
 	var goal_line_x := half_length - Field.END_ZONE_DEPTH_M
-	var brick_x := goal_line_x - Field.BRICK_MARK_FROM_GOAL_LINE_M
 	var x0 := -half_length
 	var x1 := half_length
 	var y0 := -half_width
@@ -37,10 +35,10 @@ func _draw() -> void:
 	draw_line(Vector2(x0, y1), Vector2(x1, y1), LINE_COLOR, LINE_WIDTH_M)
 	draw_line(Vector2(x0, y0), Vector2(x0, y1), LINE_COLOR, LINE_WIDTH_M)
 	draw_line(Vector2(x1, y0), Vector2(x1, y1), LINE_COLOR, LINE_WIDTH_M)
-	# Goal lines at x = ±(length/2 - end zone depth).
-	draw_line(Vector2(goal_line_x, y0), Vector2(goal_line_x, y1), GOAL_LINE_COLOR, LINE_WIDTH_M)
-	draw_line(Vector2(-goal_line_x, y0), Vector2(-goal_line_x, y1), GOAL_LINE_COLOR, LINE_WIDTH_M)
-	# Brick-mark ticks at x = ±(goal_line_x - brick mark), midway between the sidelines.
-	var tick_half := 1.5
-	draw_line(Vector2(brick_x, -tick_half), Vector2(brick_x, tick_half), TICK_COLOR, LINE_WIDTH_M)
-	draw_line(Vector2(-brick_x, -tick_half), Vector2(-brick_x, tick_half), TICK_COLOR, LINE_WIDTH_M)
+	# Goal lines at x = ±(length/2 - end zone depth), same white as the rest.
+	draw_line(Vector2(goal_line_x, y0), Vector2(goal_line_x, y1), LINE_COLOR, LINE_WIDTH_M)
+	draw_line(Vector2(-goal_line_x, y0), Vector2(-goal_line_x, y1), LINE_COLOR, LINE_WIDTH_M)
+	# Brick-mark ticks (Rules §2.5) are intentionally NOT drawn in Phase 1: they
+	# belong to the pull mechanics landing in Phase 2, and read as stray white
+	# bars during the playtest (owner feedback 2026-12-27). The constants in
+	# scripts/rules/field.gd stay tested and cited for Phase 2.

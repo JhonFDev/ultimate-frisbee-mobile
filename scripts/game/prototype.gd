@@ -18,7 +18,9 @@ enum Phase { PLAYER_THROW, PLAYER_FLIGHT, AI_PAUSE, AI_FLIGHT, POINT_RESET }
 const DIFFICULTY := "normal"
 const DEF_INTERCEPT_CHANCE := 0.35
 const AI_THROW_SPEED := 16.0
-const TARGET_RADIUS_M := 2.5
+## Target circle radius — widened from 2.5 for an intuitive scoring read
+## (owner playtest feedback 2026-12-27: goals happened without clear feedback).
+const TARGET_RADIUS_M := 3.0
 const AI_PAUSE_S := 0.8
 const RESET_S := 1.2
 
@@ -147,7 +149,8 @@ func _tick_player_flight() -> void:
 func _on_goal() -> void:
 	goals += 1
 	hud.set_score(goals)
-	hud.set_message("¡GOL! +1")
+	hud.flash_goal()
+	hud.set_message("Punto para ti — el punto se reinicia…")
 	_to_reset()
 
 func _to_reset() -> void:
