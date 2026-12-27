@@ -19,8 +19,8 @@ S5 (gdd.md §11): "Disc flight is a scripted projectile (lift/drag/spin curve), 
 
 ## Tasks
 
-T1 (S1, inline): Gray-box field scene drawn from field.gd constants (100×37 m, end zones, goal lines, brick marks) + landscape camera rig. commit: TBD
-T2 (S1, S5, inline): Deterministic disc-flight model + player-movement step (pure GDScript) — test-first; headless unit tests run in CI. commit: TBD
+T1 (S1, inline): Gray-box field scene drawn from field.gd constants (100×37 m, end zones, goal lines, brick marks) + landscape camera rig. commit: a254e99
+T2 (S1, S5, inline): Deterministic disc-flight model + player-movement step (pure GDScript) — test-first; headless unit tests run in CI. commit: ee3110c
 T3 (S1, S4, inline): Player node + input: virtual joystick (touch), keyboard mirror, swipe-throw with aim/power/spin indicator. commit: TBD
 T4 (S1, S4, inline): Disc scene (flight visuals, trail, spin) + catch timing (auto-catch fumble chance by difficulty + tap-secure window). commit: TBD
 T5 (S1, inline): 1v1 drill: AI defender (mark/intercept), point scoring, possession reset; Spanish HUD. commit: TBD
@@ -29,3 +29,4 @@ T6 (S2, owner): Playtest build — owner verifies throw feel + 60 fps flight rea
 ## Log
 
 L1 (2026-12-27, user verbatim): "listo parcero, arraquemos de una vez e ave maria pues ome! que el camino es largo y culebrero" → begin Phase 1. Owner answered the four §12 questions (S3) in the questionnaire before Phase 1 start.
+L2 (2026-12-27): gentle-ai-worker for T1+T2 was interrupted by infrastructure failure ("parent process terminated while task was in flight") after writing all files; its RED-phase evidence was lost with the process. Parent verified the delivered state directly: full suite GREEN — 4 suites, 47 checks (field 10, match_rules 12, disc_flight 15, player_movement 10), exit 0. Commits: a254e99 (T1), ee3110c (T2), 4fbad08 (chore: Godot Editor MCP addon + plugin enable). T3–T5 continue inline (subagent runtime unavailable this session: explorer model-config timeout + worker interruption).
