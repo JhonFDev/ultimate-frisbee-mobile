@@ -1,3 +1,4 @@
+class_name TouchInput
 extends Node
 ## Input router (docs/gdd.md §5): left half of the screen = virtual joystick
 ## (touch drag or mouse drag); right half = swipe (throw) or tap (catch-secure).

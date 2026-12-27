@@ -1,3 +1,4 @@
+class_name JoystickVisual
 extends Node2D
 ## Draws the virtual joystick (docs/gdd.md §5: drag anywhere on the left half)
 ## in screen space. Attach under a CanvasLayer and point `input_node` at the

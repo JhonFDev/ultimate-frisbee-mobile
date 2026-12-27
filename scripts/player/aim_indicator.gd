@@ -1,3 +1,4 @@
+class_name AimIndicator
 extends Node2D
 ## Swipe-throw aim indicator (docs/gdd.md §5): an arrow from the thrower whose
 ## length encodes power and whose bend encodes spin. Fed with the result of

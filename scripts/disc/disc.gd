@@ -1,3 +1,4 @@
+class_name DiscFlyer
 extends Node2D
 ## Flying disc (docs/gdd.md §11): the visual layer over the pure DiscFlight
 ## model — a scripted projectile (lift/drag/spin), not a rigid body.

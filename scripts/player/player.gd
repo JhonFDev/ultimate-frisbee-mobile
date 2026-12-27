@@ -1,3 +1,4 @@
+class_name Athlete
 extends Node2D
 ## One athlete, gray-box style (docs/gdd.md §5, §10): circle + facing tick.
 ## Movement runs through the pure PlayerMovement model

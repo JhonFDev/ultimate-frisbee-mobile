@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Ultimate Frisbee Mobile"
 config/description="2D top-down arcade Ultimate Frisbee (WFDF rules) with Spirit of the Game as a scored system. See docs/gdd.md."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/game/prototype.tscn"
 config/features=PackedStringArray("4.8")
 config/icon="res://icon.svg"
 
