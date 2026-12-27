@@ -18,8 +18,9 @@ config/icon="res://icon.svg"
 
 [display]
 
-; Desktop preview default. Mobile orientation is an open owner decision
-; (docs/gdd.md §12) — do not set handheld orientation until it is decided.
+; Owner decision 2026-12-27 (docs/gdd.md §12): landscape orientation.
+; 0 = SCREEN_LANDSCAPE, verified against the Godot 4.8 DisplayServer enum.
+window/handheld/orientation=0
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"

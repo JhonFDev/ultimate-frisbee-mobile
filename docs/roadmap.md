@@ -14,4 +14,4 @@ Phases with exit gates. Each phase ends with a playable build or a recorded deci
 
 **Post-v1 backlog:** online multiplayer; 5v5 / mixed formats; beach mode (repo has `WFDF-Rules-of-Ultimate-2025-2028-BEACH.pdf`); additional languages; tournaments with SOTG trophies.
 
-**Owner decisions needed before Phase 1** (from `gdd.md` §12): match-length variant, orientation, game language, monetization.
+**Owner decisions before Phase 1** (from `gdd.md` §12): **resolved 2026-12-27** — Quick 7 default + Regulation 15; landscape; Spanish-first; monetization deferred (decide before Phase 6).

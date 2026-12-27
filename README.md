@@ -40,6 +40,9 @@ Run the rules-core tests headless (exit code 0 = pass):
 "E:/mis programas/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe" --headless --path . --script res://tests/run_tests.gd
 ```
 
-## Owner decisions pending (before Phase 1)
+## Owner decisions (gdd.md §12) — resolved 2026-12-27
 
-Match-length variant (Quick 7 vs Regulation 15) · orientation (landscape vs portrait) · game language · monetization — see `docs/gdd.md` §12. The scaffold deliberately does not encode any of these: `GOALS_TO_WIN_QUICK`/`GOALS_TO_WIN_REGULATION` both exist and no handheld orientation is set.
+- **Match length:** Quick 7 (default) + Regulation 15 (career/purist) — both variants.
+- **Orientation:** landscape (set in `project.godot`).
+- **Language:** Spanish-first (English later if needed).
+- **Monetization:** deferred — free for now; decide before Phase 6 (release).

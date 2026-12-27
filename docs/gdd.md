@@ -123,7 +123,8 @@ Main menu → Career map → Match setup → Match HUD (score, stall ring, spiri
 
 ## 12. Risks and open questions (owner)
 
-- **Open:** match-length variant (Quick 7 vs Regulation 15); orientation (landscape vs portrait); game language (Spanish-first vs English-first vs both); monetization (premium vs free + cosmetics); beach mode timing (repo has `WFDF-Rules-of-Ultimate-2025-2028-BEACH.pdf`).
+- **Decided (2026-12-27, owner):** match length → **both variants: Quick 7 default + Regulation 15** (career/purist play); orientation → **landscape**; game language → **Spanish-first** (English later if needed); monetization → **deferred** (free for now; decide before Phase 6 release).
+- **Open:** beach mode timing (library has `WFDF-Rules-of-Ultimate-2025-2028-BEACH.pdf`).
 - **Risks:** mobile throw-feel tuning (Phase 1 gate); AI fairness readability (players must understand why the AI fouls or doesn't); spirit-circle UI length (keep under ~60 s); performance with 14 athletes + disc on low-end devices.
 
 ## 13. Source documents (reference library)
