@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rules-core-tests:
+    name: Rules-core test skeleton
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot 4.8 headless
+        run: |
+          curl -sSfL -o godot.zip \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Run rules-core tests
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/run_tests.gd
