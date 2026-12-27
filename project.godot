@@ -18,23 +18,15 @@ config/icon="res://icon.svg"
 
 [display]
 
-; Owner decision 2026-12-27 (docs/gdd.md §12): landscape orientation.
-; 0 = SCREEN_LANDSCAPE, verified against the Godot 4.8 DisplayServer enum.
-window/handheld/orientation=0
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
-
-[rendering]
-
-; Godot 4 mobile renderer: fits the Android/iOS + low-end device target
-; (docs/engine-selection.md). Switch per-platform if the renderer decision changes.
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
 
 [editor_plugins]
 
-; Godot Editor MCP addon (hybridindie/godot-mcp 2026.12.11) — local AI-editor bridge,
-; enabled per project settings. Takes effect when the project is (re)opened in the editor.
 enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
