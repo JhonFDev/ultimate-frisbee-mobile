@@ -13,6 +13,7 @@ const SUITES: Array[Script] = [
 	preload("res://tests/test_disc_flight.gd"),
 	preload("res://tests/test_player_movement.gd"),
 	preload("res://tests/test_throw_input.gd"),
+	preload("res://tests/test_catch_logic.gd"),
 ]
 
 func _initialize() -> void:
