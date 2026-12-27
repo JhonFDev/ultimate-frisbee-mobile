@@ -1,0 +1,15 @@
+# Godot 4 editor/import cache
+.godot/
+
+# Android build artifacts and signing keys (sensitive — never commit)
+/android/
+*.jks
+*.keystore
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent-local artifacts
+.atl/
