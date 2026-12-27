@@ -4,7 +4,9 @@ A mobile Ultimate Frisbee game that plays by the real WFDF rules and makes **Spi
 
 ## Status
 
-**Phase 0 — Foundations** (docs/roadmap.md): Godot 4 scaffold in place with a deterministic rules core and a headless test skeleton. Design documents live in `docs/`:
+**Phase 1 — Disc & movement prototype**: playable 1v1 drill on desktop — you throw at the target zone, the AI defender may intercept, and you must catch the AI's passes (tap inside the catch window to secure, or gamble on the auto-catch roll). Rules core: 6 test suites / 79 checks, headless. **Owner playtest pending** (Phase 1 exit gate: "throwing feels good" + flight reads at 60 fps).
+
+Design documents live in `docs/`:
 
 | Doc | What |
 |---|---|
@@ -15,7 +17,7 @@ A mobile Ultimate Frisbee game that plays by the real WFDF rules and makes **Spi
 ## Repository layout
 
 - `project.godot` — Godot 4.8 project (mobile renderer; orientation undecided, see below).
-- `scenes/` — `main.tscn` (placeholder root), `match/match.tscn` (Phase 1–2 stub).
+- `scenes/` — `game/prototype.tscn` (main scene: the 1v1 drill), `match/match.tscn` (Phase 2 stub).
 - `scripts/rules/` — deterministic rules core: pure-logic constants cited per WFDF rule (gdd.md §4); unit-testable without rendering (gdd.md §11).
 - `tests/` — rules-core test skeleton, runnable headless; no addons.
 - `.github/workflows/ci.yml` — CI runs the test skeleton on push/PR (runs once the repo has a remote).
@@ -32,7 +34,13 @@ Godot is portable — nothing is installed system-wide. Note: the binaries live 
 - Editor (GUI): `E:\mis programas\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64.exe`
 - Headless (CLI): `E:\mis programas\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe`
 
-Open the project by pointing the editor at this folder (`project.godot`).
+Open the project by pointing the editor at this folder (`project.godot`), then press F5 — or run the prototype directly:
+
+```
+"E:/mis programas/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe" --path .
+```
+
+**Controls** (touch on device, mirrored on desktop): move with WASD/arrows or drag on the left half (virtual joystick); swipe on the right half to throw — direction = aim, length = power, curvature = spin; tap during the catch window to secure a catch. UI copy is Spanish (owner decision, gdd §12).
 
 Run the rules-core tests headless (exit code 0 = pass):
 

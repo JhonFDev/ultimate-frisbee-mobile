@@ -21,12 +21,13 @@ S5 (gdd.md §11): "Disc flight is a scripted projectile (lift/drag/spin curve), 
 
 T1 (S1, inline): Gray-box field scene drawn from field.gd constants (100×37 m, end zones, goal lines, brick marks) + landscape camera rig. commit: a254e99
 T2 (S1, S5, inline): Deterministic disc-flight model + player-movement step (pure GDScript) — test-first; headless unit tests run in CI. commit: ee3110c
-T3 (S1, S4, inline): Player node + input: virtual joystick (touch), keyboard mirror, swipe-throw with aim/power/spin indicator. commit: TBD
-T4 (S1, S4, inline): Disc scene (flight visuals, trail, spin) + catch timing (auto-catch fumble chance by difficulty + tap-secure window). commit: TBD
-T5 (S1, inline): 1v1 drill: AI defender (mark/intercept), point scoring, possession reset; Spanish HUD. commit: TBD
+T3 (S1, S4, inline): Player node + input: virtual joystick (touch), keyboard mirror, swipe-throw with aim/power/spin indicator. commit: 07412d0
+T4 (S1, S4, inline): Disc scene (flight visuals, trail, spin) + catch timing (auto-catch fumble chance by difficulty + tap-secure window). commit: 5c2b9aa
+T5 (S1, inline): 1v1 drill: AI defender (mark/intercept), point scoring, possession reset; Spanish HUD. commit: 4bec569
 T6 (S2, owner): Playtest build — owner verifies throw feel + 60 fps flight readability on device. commit: n/a (gate)
 
 ## Log
 
 L1 (2026-12-27, user verbatim): "listo parcero, arraquemos de una vez e ave maria pues ome! que el camino es largo y culebrero" → begin Phase 1. Owner answered the four §12 questions (S3) in the questionnaire before Phase 1 start.
 L2 (2026-12-27): gentle-ai-worker for T1+T2 was interrupted by infrastructure failure ("parent process terminated while task was in flight") after writing all files; its RED-phase evidence was lost with the process. Parent verified the delivered state directly: full suite GREEN — 4 suites, 47 checks (field 10, match_rules 12, disc_flight 15, player_movement 10), exit 0. Commits: a254e99 (T1), ee3110c (T2), 4fbad08 (chore: Godot Editor MCP addon + plugin enable). T3–T5 continue inline (subagent runtime unavailable this session: explorer model-config timeout + worker interruption).
+L3 (2026-12-27): Phase 1 implementation complete. T3 throw parser TDD (RED: 12 stub failures → GREEN: 22 checks); T4 catch logic TDD (RED: 4 stub failures → GREEN: 10 checks) + disc visuals (trail, spin marker, altitude shadow); T5 drill orchestrator (player throw → defender intercept roll 0.35 → AI pass with lead → catch window 0.35 s tap-secure / auto fumble by difficulty), Spanish HUD, target zone, main scene switched to scenes/game/prototype.tscn, Phase 0 placeholder removed. Verification: 6 suites / 79 checks green (exit 0); headless scene smoke 180 frames clean. Gotchas hit: GDScript 2 rejects `:=` inference from Dictionary member access (annotate `float`); literal `%` in format strings needs `%%`; `theme_override_font_sizes/font_size` is .tscn-only (use `add_theme_font_size_override`); `class_name` types need an editor `--import` to refresh the global class cache; `get_viewport_rect()` is Control-only (use `get_viewport().get_visible_rect()`). Remaining: T6 owner playtest (Phase 1 gate).
