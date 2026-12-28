@@ -12,6 +12,8 @@ Phases with exit gates. Each phase ends with a playable build or a recorded deci
 | **5 — Polish & juice** | Art pass, audio, animations, UI polish, low-end performance, accessibility (auto-catch option, colorblind modes) | 60 fps on target devices; crash-free session |
 | **6 — Release** | Android build first, then iOS; store pages, certification, soft launch, feedback loop | Public build shipped |
 
+**Phase 1 status: COMPLETE (2026-12-27)** — exit gate confirmed by owner playtest rounds 1–2 (throw feel good, flight reads correctly, curves near-real; device-level 60 fps measurement deferred to Phase 5). Tracking and evidence: `odd/tasks/phase-1-disc-movement.md`.
+
 **Post-v1 backlog:** online multiplayer; 5v5 / mixed formats; beach mode (repo has `WFDF-Rules-of-Ultimate-2025-2028-BEACH.pdf`); additional languages; tournaments with SOTG trophies.
 
 **Owner decisions before Phase 1** (from `gdd.md` §12): **resolved 2026-12-27** — Quick 7 default + Regulation 15; landscape; Spanish-first; monetization deferred (decide before Phase 6).
