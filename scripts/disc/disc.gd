@@ -16,7 +16,6 @@ var _origin := Vector2.ZERO
 var _acc := 0.0
 var _spin_angle := 0.0
 var _trail: PackedVector2Array = PackedVector2Array()
-var launched := false
 
 func launch(from: Vector2, direction: Vector2, speed: float, spin: float) -> void:
 	_origin = from
@@ -24,7 +23,6 @@ func launch(from: Vector2, direction: Vector2, speed: float, spin: float) -> voi
 	_acc = 0.0
 	_spin_angle = 0.0
 	_trail = PackedVector2Array([from])
-	launched = true
 	position = from
 	queue_redraw()
 
@@ -36,7 +34,6 @@ func state() -> DiscFlight.FlightState:
 
 func reset() -> void:
 	_state = null
-	launched = false
 	_trail = PackedVector2Array()
 	position = Vector2.ZERO
 	queue_redraw()

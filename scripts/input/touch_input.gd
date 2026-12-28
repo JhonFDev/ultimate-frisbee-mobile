@@ -7,7 +7,6 @@ extends Node
 ## joystick state; visuals live in scripts/input/joystick_visual.gd.
 
 signal move_input(dir: Vector2)
-signal swipe_started(start: Vector2)
 signal swipe_updated(points: Array)
 signal swipe_released(points: Array)
 signal tap(pos: Vector2)
@@ -71,7 +70,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				_swipe_points = [event.position]
 				_swipe_start_time = Time.get_ticks_msec()
 				_swipe_start_pos = event.position
-				swipe_started.emit(event.position)
 		else:
 			if _joy_active and event.index == _joy_id:
 				_joy_active = false
@@ -100,7 +98,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				_swipe_points = [event.position]
 				_swipe_start_time = Time.get_ticks_msec()
 				_swipe_start_pos = event.position
-				swipe_started.emit(event.position)
 		else:
 			_mouse_down = false
 			if _joy_active:

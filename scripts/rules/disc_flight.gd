@@ -4,7 +4,6 @@ extends RefCounted
 ## Pure logic: no Node, no rendering, unit-testable headless (docs/gdd.md §11).
 
 const GRAVITY := 9.81
-const DEFAULT_SPEED := 18.0
 ## Quadratic drag: accel = -vel.normalized() * DRAG * speed^2.
 ## Phase 1 playtest tuning (owner feedback 2026-12-27: flight read a bit slow):
 ## lower drag keeps the disc faster for longer.
